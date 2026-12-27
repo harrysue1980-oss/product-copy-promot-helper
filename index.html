@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品文案提示词小助手</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">简单填写，轻松开始</p>
+      <h1>商品文案提示词小助手</h1>
+      <p class="intro">填写你了解的商品信息，生成一段可以交给 AI 的提示词。</p>
+    </header>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">先介绍一下商品</h2>
+      <form id="prompt-form">
+        <label for="product-name">商品名称</label>
+        <input id="product-name" name="product-name" type="text" maxlength="100" placeholder="例如：轻便保温杯" required>
+
+        <label for="features">商品特点</label>
+        <textarea id="features" name="features" rows="5" maxlength="1000" placeholder="写下你确认过的特点，例如：容量 500 毫升，杯身是不锈钢材质" required></textarea>
+        <p class="hint">只写真实、已经确认的信息。没有把握的内容先不要填写。</p>
+
+        <label for="customers">目标顾客</label>
+        <textarea id="customers" name="customers" rows="3" maxlength="500" placeholder="例如：每天通勤、想随身带热水的人" required></textarea>
+
+        <button class="primary" type="submit">生成提示词</button>
+        <button id="clear-button" class="secondary" type="button">清空</button>
+      </form>
+    </section>
+
+    <section class="card result-card" aria-labelledby="result-title">
+      <h2 id="result-title">生成的提示词</h2>
+      <p class="hint">生成后可以复制，再粘贴到你常用的 AI 聊天工具里。</p>
+      <textarea id="prompt-output" rows="14" placeholder="你的提示词会显示在这里" readonly aria-label="生成的提示词"></textarea>
+      <div class="result-actions">
+        <button id="copy-button" class="secondary" type="button" disabled>复制提示词</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <p class="note">AI 写出的商品文案请先人工核对，确认内容真实、合适后再使用。</p>
+  </main>
+</body>
+</html>
